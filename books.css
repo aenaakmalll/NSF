@@ -1,0 +1,234 @@
+
+/* =====================================================================
+   NSF PAKISTAN — BOOKS PAGE
+   Built on the existing main stylesheet.
+   Do not redefine global colours, fonts, buttons or layout variables.
+   ===================================================================== */
+
+/* Page introduction */
+.books-page {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.books-page .books-intro {
+  padding-block: var(--section-space-small);
+  text-align: center;
+}
+
+.books-page .books-intro h1 {
+  margin: 0;
+  color: var(--black);
+  font-size: var(--title-section);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.books-page .books-intro p {
+  max-width: 620px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.8;
+}
+
+/* Individual book sections */
+.book-detail {
+  padding-block: var(--section-space);
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.book-detail:nth-of-type(even) {
+  background: #f7f6f4;
+}
+
+.book-detail-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 90px);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+/* Book cover */
+.book-detail-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.book-detail-cover img {
+  width: 100%;
+  max-width: 340px;
+  max-height: 480px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Book information */
+.book-detail-info {
+  min-width: 0;
+}
+
+.book-detail-info .eyebrow {
+  margin-bottom: 14px;
+}
+
+.book-detail-info h2 {
+  margin: 0 0 12px;
+  color: var(--black);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.book-detail-info .book-title-urdu {
+  margin: 0 0 20px;
+  color: var(--red);
+  font-family: var(--font-urdu-heading);
+  font-size: 1.8rem;
+  line-height: 1.7;
+  direction: rtl;
+  text-align: left;
+}
+
+.book-detail-info .book-description {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.9;
+}
+
+.book-metadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 28px;
+  padding-block: 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.book-metadata div {
+  min-width: 0;
+}
+
+.book-metadata dt {
+  margin-bottom: 4px;
+  color: var(--red);
+  font-size: var(--text-tiny);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.book-metadata dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.book-detail-info .button {
+  width: fit-content;
+}
+
+/* Book navigation */
+.books-navigation {
+  padding-block: var(--section-space-small);
+  color: var(--white);
+  background: var(--black);
+}
+
+.books-navigation h2 {
+  margin: 0 0 26px;
+  color: var(--white);
+  font-size: var(--title-section);
+  font-weight: 400;
+  text-align: center;
+}
+
+.books-navigation-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.books-navigation-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid transparent;
+  color: var(--white);
+  text-align: center;
+  transition: border-color var(--transition);
+}
+
+.books-navigation-item:hover,
+.books-navigation-item.is-active {
+  border-color: var(--red);
+}
+
+.books-navigation-item img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+}
+
+.books-navigation-item span {
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .book-detail-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .book-detail-cover img {
+    max-width: 260px;
+    max-height: 360px;
+  }
+
+  .book-detail-info {
+    text-align: center;
+  }
+
+  .book-detail-info .book-title-urdu {
+    text-align: center;
+  }
+
+  .book-detail-info .button {
+    margin-inline: auto;
+  }
+
+  .books-navigation-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-detail {
+    padding-block: var(--section-space-small);
+  }
+
+  .book-metadata {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .books-navigation-item img {
+    height: 120px;
+  }
+}
