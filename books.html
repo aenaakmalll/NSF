@@ -2,541 +2,1319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Books & Publications | NSF Pakistan</title>
-
-  <meta name="description" content="Explore books, publications and political reading material from NSF Pakistan.">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSF Library | Book Details</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="books.css">
+  <script src="script.js" defer></script>
 
+<style>
+
+/* ==========================================
+   1. NSF DESIGN VARIABLES
+   ========================================== */
+
+:root {
+  --red: #d21407;
+  --red-dark: #a91923;
+  --red-soft: #ff858b;
+  --black: #171717;
+  --black-card: #202020;
+  --white: #ffffff;
+  --ink: #202020;
+  --muted: #ffffff;
+  --muted-dark: #bcb8b2;
+  --border: rgba(32,32,32,.14);
+  --border-dark: rgba(255,255,255,.17);
+
+  --font-main: Arial, Helvetica, sans-serif;
+  --font-urdu: "Jameel Noori", serif;
+  --font-urdu-heading: "Jameel Noori", serif;
+
+  --container: 1160px;
+  --gutter: clamp(20px,4vw,48px);
+  --transition: 180ms ease;
+}
+
+/* ==========================================
+   2. RESET
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-main);
+  font-size: .96rem;
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(var(--container),calc(100% - var(--gutter)*2));
+  margin-inline: auto;
+}
+
+.urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  line-height: 2;
+}
+
+.urdu-heading {
+  font-family: var(--font-urdu-heading);
+  direction: rtl;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   3. BUTTONS AND LABELS
+   ========================================== */
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--red);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--red);
+  border-radius: 0;
+  background: var(--red);
+  color: white;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: .18s ease;
+}
+
+.button:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+
+/* ==========================================
+   4. PAGE LAYOUT
+   ========================================== */
+
+.book-page {
+  width: 100%;
+  padding: clamp(55px,7vw,90px) 0;
+  overflow: clip;
+}
+
+.book-page [hidden] {
+  display: none !important;
+}
+
+.book-page-layout {
+  display: grid;
+  grid-template-columns: 215px minmax(0,1fr);
+  gap: clamp(35px,5vw,75px);
+  align-items: start;
+}
+
+.book-detail {
+  min-width: 0;
+}
+
+/* ==========================================
+   5. SIDEBAR
+   ========================================== */
+
+.book-sidebar {
+  position: sticky;
+  top: 30px;
+  padding: 22px 17px;
+  background: var(--black);
+  color: white;
+  border-top: 3px solid var(--red);
+}
+
+.book-sidebar-heading {
+  margin-bottom: 24px;
+}
+
+.book-sidebar-heading .eyebrow {
+  color: var(--red-soft);
+  font-size: .6rem;
+}
+
+.book-sidebar-heading h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.book-sidebar-track {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.book-sidebar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  font-size: .7rem;
+  text-align: center;
+}
+
+.book-sidebar-item img {
+  width: 112px;
+  height: 148px;
+  object-fit: contain;
+  background: var(--black-card);
+}
+
+.book-sidebar-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.book-scroll-btn {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--border-dark);
+  background: transparent;
+  color: white;
+}
+
+.book-scroll-btn:hover {
+  background: var(--red);
+}
+
+/* ==========================================
+   6. BOOK COVERS
+   ========================================== */
+
+.book-cover-pair {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(25px,7vw,85px);
+  margin: 0 auto 30px;
+}
+
+.book-cover {
+  width: min(34%,225px);
+  margin: 0;
+  text-align: center;
+}
+
+.book-cover img {
+  width: 100%;
+  height: clamp(210px,27vw,310px);
+  object-fit: contain;
+}
+
+.book-cover figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.book-cover figcaption.urdu {
+  font-size: .9rem;
+  letter-spacing: 0;
+}
+
+/* ==========================================
+   7. LANGUAGE TABS
+   ========================================== */
+
+.book-language-switch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 30px 0 48px;
+}
+
+.book-language-btn {
+  min-width: 100px;
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background: white;
+  color: var(--black);
+  font-size: .75rem;
+  font-weight: 700;
+  transition: .18s ease;
+}
+
+.book-language-btn.active,
+.book-language-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+#urduTab {
+  font-family: var(--font-urdu);
+  font-size: 1rem;
+}
+
+/* ==========================================
+   8. BOOK HEADING AND DESCRIPTION
+   ========================================== */
+
+.book-heading {
+  margin-bottom: 38px;
+}
+
+.book-heading h1 {
+  max-width: 750px;
+  margin: 0 0 13px;
+  font-size: clamp(1.9rem,3vw,2.7rem);
+  line-height: 1.2;
+}
+
+.book-author-line {
+  margin-bottom: 25px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.book-author-line strong {
+  color: var(--ink);
+}
+
+.book-description {
+  max-width: 750px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+.book-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   9. READ AND DOWNLOAD
+   ========================================== */
+
+.book-access {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-bottom: 45px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.book-access h2,
+.book-access h3 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+.book-format-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.book-format {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .68rem;
+  text-align: center;
+}
+
+.format-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 58px;
+  color: white;
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+.pdf-icon {
+  background: #d94343;
+}
+
+.epub-icon {
+  background: #4a9c55;
+}
+
+/* ==========================================
+   10. BOOK DETAILS
+   ========================================== */
+
+.book-metadata {
+  margin-bottom: 48px;
+}
+
+.book-metadata h2 {
+  margin: 0 0 22px;
+  font-size: 1.15rem;
+}
+
+.book-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.book-detail-item {
+  display: grid;
+  grid-template-columns: minmax(90px,.8fr) minmax(0,1.2fr);
+  gap: 12px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: .77rem;
+}
+
+.book-detail-item dt {
+  font-weight: 700;
+}
+
+.book-detail-item dd {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   11. AUTHOR
+   ========================================== */
+
+.book-author {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.author-photo {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #e8e8e8;
+}
+
+.author-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.author-information .eyebrow {
+  margin-bottom: 7px;
+}
+
+.author-information h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.author-information p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   12. URDU PANEL
+   ========================================== */
+
+.urdu-book-content {
+  direction: rtl;
+  text-align: right;
+}
+
+.urdu-content {
+  direction: rtl;
+  text-align: right;
+}
+
+.urdu-book-content .eyebrow {
+  text-align: right;
+}
+
+.urdu-book-content .book-heading h1 {
+  font-family: var(--font-urdu-heading);
+  font-size: clamp(1.9rem,3vw,2.6rem);
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+.urdu-book-content .book-author-line {
+  font-family: var(--font-urdu);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.urdu-book-content .book-description {
+  font-family: var(--font-urdu);
+  font-size: 1.12rem;
+  line-height: 2.1;
+}
+
+.urdu-book-content .book-access h2,
+.urdu-book-content .book-access h3,
+.urdu-book-content .book-metadata h2,
+.urdu-book-content .author-information h2 {
+  font-family: var(--font-urdu-heading);
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+
+.urdu-book-content .book-format {
+  font-family: var(--font-urdu);
+  font-size: .9rem;
+}
+
+.urdu-book-content .book-detail-item {
+  font-family: var(--font-urdu);
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: right;
+}
+
+.urdu-book-content .book-detail-item dt,
+.urdu-book-content .book-detail-item dd {
+  text-align: right;
+}
+
+.urdu-book-content .author-information p:last-child {
+  font-family: var(--font-urdu);
+  font-size: 1.08rem;
+  line-height: 2;
+}
+
+/* ==========================================
+   13. TABLET
+   ========================================== */
+
+@media(max-width:900px) {
+
+  .book-page-layout {
+    grid-template-columns: 175px minmax(0,1fr);
+    gap: 28px;
+  }
+
+  .book-sidebar {
+    padding: 18px 12px;
+  }
+
+  .book-sidebar-item img {
+    width: 100px;
+    height: 135px;
+  }
+
+  .book-access {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+}
+
+/* ==========================================
+   14. MOBILE
+   ========================================== */
+
+@media(max-width:650px) {
+
+  .book-page {
+    padding: 42px 0 60px;
+  }
+
+  .book-page-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .book-sidebar {
+    position: relative;
+    top: auto;
+    width: 100%;
+    padding: 17px 15px;
+  }
+
+  .book-sidebar-heading {
+    margin-bottom: 15px;
+  }
+
+  .book-sidebar-track {
+    flex-direction: row;
+    gap: 17px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px 2px 12px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--red) var(--black-card);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .book-sidebar-item {
+    flex: 0 0 105px;
+    scroll-snap-align: start;
+  }
+
+  .book-sidebar-item img {
+    width: 100%;
+    height: 135px;
+  }
+
+  .book-sidebar-controls {
+    display: none;
+  }
+
+  .book-cover-pair {
+    gap: 22px;
+  }
+
+  .book-cover {
+    width: 42%;
+  }
+
+  .book-cover img {
+    height: clamp(190px,58vw,265px);
+  }
+
+  .book-language-switch {
+    margin: 23px 0 35px;
+  }
+
+  .book-heading h1 {
+    font-size: clamp(1.65rem,7vw,2.15rem);
+  }
+
+  .book-description {
+    font-size: .9rem;
+  }
+
+  .book-access {
+    padding: 23px 0;
+    margin-bottom: 35px;
+  }
+
+  .book-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-detail-item {
+    grid-template-columns: minmax(105px,.8fr) minmax(0,1.2fr);
+    padding: 12px 5px;
+  }
+
+  .book-author {
+    gap: 15px;
+  }
+
+  .author-photo {
+    flex-basis: 62px;
+    width: 62px;
+    height: 62px;
+  }
+
+}
+
+@media(max-width:380px) {
+
+  .book-sidebar-item {
+    flex-basis: 90px;
+  }
+
+  .book-sidebar-item img {
+    height: 120px;
+  }
+
+  .book-cover img {
+    height: 180px;
+  }
+
+  .book-language-btn {
+    min-width: 85px;
+    padding-inline: 12px;
+  }
+
+}
+
+/* the css for correct order of books carousel in mobile */
+
+@media (max-width: 768px) {
+  .book-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .book-main {
+    order: 1;
+  }
+
+  .book-sidebar {
+    order: 2;
+  }
+}
+
+
+</style>
 </head>
 
-<body class="books-page">
+<body>
 
-  <!-- HEADER -->
-  <header class="books-header">
+  <header class="site-header" id="top">
+  <div class="container header-inner">
 
-    <a href="index.html" class="books-logo">
-      <span class="books-logo-mark">NSF</span>
-      <span class="books-logo-text">PAKISTAN</span>
+    <!-- Left logo -->
+    <a class="brand" href="#top" aria-label="NSF Pakistan home">
+      <img src="assets/images/logos/nsf-logo.jfif" alt="NSF Pakistan logo">
     </a>
 
-    <div class="books-header-center">
-      <span>PUBLICATIONS & READING MATERIAL</span>
-    </div>
+    <!-- Mobile menu -->
+    <button class="menu-toggle" type="button"
+      aria-expanded="false" aria-controls="main-nav">
+      ☰
+    </button>
 
-    <a href="index.html" class="books-back-link">
-      BACK TO HOME <span>↗</span>
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#documents">Documents</a>
+      <a href="#fronts">Our fronts</a>
+      <a href="#magazine">Magazine</a>
+      <a href="#books">Books</a>
+      <a href="#syllabus">Syllabus</a>
+    </nav>
+
+    <!-- Right logo -->
+    <a class="brand right-brand" href="#top" aria-label="NSF Pakistan home">
+      <img src="assets/images/logos/nsf-logo.jfif" alt="NSF Pakistan logo">
     </a>
 
-  </header>
+  </div>
+</header>
+<main class="book-page">
 
+<div class="container book-page-layout">
 
-  <!-- PAGE INTRO -->
-  <main>
+<!-- =================================
+     LEFT SIDEBAR
+     ================================= -->
 
-    <section class="books-intro">
+<aside class="book-sidebar">
 
-      
-<div class="books-intro-inner">
+  <div class="book-sidebar-heading">
+    <p class="eyebrow">NSF LIBRARY</p>
+    <h2>Other Books</h2>
+  </div>
 
-  <span class="books-eyebrow">NSF PAKISTAN / LIBRARY</span>
+  <div class="book-sidebar-track" id="bookCarousel">
 
-  <h1>
-    Books & Publications
-    <span class="urdu urdu-heading" lang="ur" dir="rtl">کتب و مطبوعات</span>
-  </h1>
+    <a href="#" class="book-sidebar-item">
+      <img src="https://placehold.co/300x420/222222/ffffff?text=Book+1" alt="Book 1">
+      <span>Book One</span>
+    </a>
 
-  <div class="books-intro-description">
+    <a href="#" class="book-sidebar-item">
+      <img src="https://placehold.co/300x420/333333/ffffff?text=Book+2" alt="Book 2">
+      <span>Book Two</span>
+    </a>
 
-    <p>
-      Reading material for political education, collective study
-      and the development of class consciousness.
-    </p>
+    <a href="#" class="book-sidebar-item">
+      <img src="https://placehold.co/300x420/444444/ffffff?text=Book+3" alt="Book 3">
+      <span>Book Three</span>
+    </a>
 
-    <p class="urdu" lang="ur" dir="rtl">
-      سیاسی تعلیم، اجتماعی مطالعے اور طبقاتی شعور کی تشکیل کے لیے مطالعاتی مواد۔
-    </p>
+    <a href="#" class="book-sidebar-item">
+      <img src="https://placehold.co/300x420/222222/ffffff?text=Book+4" alt="Book 4">
+      <span>Book Four</span>
+    </a>
+
+    <a href="#" class="book-sidebar-item">
+      <img src="https://placehold.co/300x420/333333/ffffff?text=Book+5" alt="Book 5">
+      <span>Book Five</span>
+    </a>
 
   </div>
 
-  <div class="books-intro-bottom">
-    <span>EXPLORE OUR READING MATERIAL</span>
-    <a href="#book-01" aria-label="Explore books">↓</a>
+  <div class="book-sidebar-controls">
+    <button class="book-scroll-btn" id="bookScrollPrev" type="button">←</button>
+    <button class="book-scroll-btn" id="bookScrollNext" type="button">→</button>
   </div>
 
-</div>
+</aside>
 
+
+<!-- =================================
+     MAIN BOOK DETAIL
+     ================================= -->
+
+<article class="book-detail">
+
+
+  <!-- BOOK COVERS -->
+
+  <div class="book-cover-pair">
+
+    <figure class="book-cover">
+      <img src="https://placehold.co/500x700/eeeeee/222222?text=English+Edition"
+           alt="English book cover">
+      <figcaption>ENGLISH EDITION</figcaption>
+    </figure>
+
+    <figure class="book-cover">
+      <img src="https://placehold.co/500x700/eeeeee/222222?text=Urdu+Edition"
+           alt="Urdu book cover">
+      <figcaption class="urdu">اردو ایڈیشن</figcaption>
+    </figure>
+
+  </div>
+
+
+  <!-- LANGUAGE SWITCHER -->
+
+  <div class="book-language-switch" role="tablist">
+
+    <button
+      type="button"
+      class="book-language-btn active"
+      id="englishTab"
+      role="tab"
+      aria-selected="true"
+      aria-controls="englishBook"
+      data-language="english">
+
+      English
+
+    </button>
+
+    <button
+      type="button"
+      class="book-language-btn"
+      id="urduTab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="urduBook"
+      data-language="urdu">
+
+      اردو
+
+    </button>
+
+  </div>
+
+
+  <!-- =================================
+       ENGLISH CONTENT
+       ================================= -->
+
+  <section
+    class="book-language-content active"
+    id="englishBook"
+    role="tabpanel"
+    aria-labelledby="englishTab">
+
+    <header class="book-heading">
+
+      <p class="eyebrow">SELECTED READING</p>
+
+      <h1>Book Title Goes Here</h1>
+
+      <p class="book-author-line">
+        By <strong>Author Name</strong>
+      </p>
+
+      <div class="book-description">
+
+        <p>
+          Write the introduction and description of the book here.
+          Explain its subject, historical context, political
+          significance and the questions it addresses.
+        </p>
+
+        <p>
+          Add another paragraph if you need a more detailed introduction.
+        </p>
+
+      </div>
+
+    </header>
+
+
+    <!-- ACCESS -->
+
+    <section class="book-access">
+
+      <div class="book-read">
+
+        <h2>Read the Book</h2>
+
+        <a href="#" class="button" target="_blank">
+          Read Now
+        </a>
+
+      </div>
+
+      <div class="book-download">
+
+        <h3>Available Download Formats</h3>
+
+        <div class="book-format-list">
+
+          <a href="#" class="book-format">
+            <span class="format-icon pdf-icon">PDF</span>
+            <span>Download PDF</span>
+          </a>
+
+          <a href="#" class="book-format">
+            <span class="format-icon epub-icon">EPUB</span>
+            <span>Download EPUB</span>
+          </a>
+
+        </div>
+
+      </div>
 
     </section>
 
 
-    <!-- BOOK CATALOGUE -->
-    <section class="books-catalogue" aria-label="Book catalogue">
+    <!-- DETAILS -->
 
+    <section class="book-metadata">
 
-      <!-- BOOK 01 -->
-      <article class="book-slide" id="book-01" data-book-slide>
+      <h2>Book Details</h2>
 
-        <div class="book-topbar">
-          <span>NSF PAKISTAN</span>
-          <span>BOOK LISTING</span>
-          <span>01 / 04</span>
+      <dl class="book-details-grid">
+
+        <div class="book-detail-item">
+          <dt>Author</dt>
+          <dd>Author Name</dd>
         </div>
 
-        <div class="book-content">
-
-          <div class="book-cover-area">
-
-            <a href="#" class="book-cover-link" aria-label="View book cover">
-              <img
-                src="assets/images/covers/cover-aurat-aur-tibqati-jedojehad.webp"
-                alt="Book one cover"
-                onerror="this.src='assets/images/book-placeholder.svg'">
-            </a>
-
-            <span class="book-cover-caption">CLICK FOR PREVIEW</span>
-
-          </div>
-
-
-         
-<div class="book-information">
-
-  <span class="book-category">POLITICAL LITERATURE / PUBLICATIONS</span>
-
-  <h2>Book title one</h2>
-
-  <h3 class="book-urdu-title urdu urdu-heading"
-      lang="ur" dir="rtl">
-    کتاب کا عنوان
-  </h3>
-
-  <p class="book-author">by Author name</p>
-
-  <div class="book-description">
-
-    <p>
-      Add the English introduction of this publication here.
-      Explain its central subject and relevance to political education.
-    </p>
-
-    <p class="urdu" lang="ur" dir="rtl">
-      اس کتاب کا تعارف یہاں درج کریں۔ اس کے بنیادی موضوعات،
-      دلائل اور سیاسی تعلیم میں اس کی اہمیت بیان کریں۔
-    </p>
-
-  </div>
-
-  <!-- Keep your existing metadata and book actions here -->
-
-</div>
-
-
-
-          <!-- BOOK THUMBNAILS -->
-          <nav class="book-navigation" aria-label="Book navigation">
-
-            <a href="#book-01" data-book-nav="0" aria-label="Book one">
-              <img src="assets/images/covers/cover-aurat-aur-tibqati-jedojehad.webp" alt="Book one">
-            </a>
-
-            <a href="#book-02" data-book-nav="1" aria-label="Book two">
-              <img src="assets/images/covers/Cover-Dear-Comrade.webp" alt="Book two">
-            </a>
-
-            <a href="#book-03" data-book-nav="2" aria-label="Book three">
-              <img src="assets/images/covers/cover-mashlahat-ya-jedojehad.webp" alt="Book three">
-            </a>
-
-            <a href="#book-04" data-book-nav="3" aria-label="Book four">
-              <img src="assets/images/covers/cover-tehreek,mazhamat.webp" alt="Book four">
-            </a>
-
-          </nav>
-
+        <div class="book-detail-item">
+          <dt>Publication</dt>
+          <dd>Publisher Name</dd>
         </div>
 
-      </article>
-
-
-
-      <!-- BOOK 02 -->
-      <article class="book-slide" id="book-02" data-book-slide>
-
-        <div class="book-topbar">
-          <span>NSF PAKISTAN</span>
-          <span>BOOK LISTING</span>
-          <span>02 / 04</span>
+        <div class="book-detail-item">
+          <dt>Release Date</dt>
+          <dd>Month, Year</dd>
         </div>
 
-        <div class="book-content">
-
-          <div class="book-cover-area">
-
-            <a href="#" class="book-cover-link" aria-label="View book cover">
-              <img
-                src="assets/images/covers/Cover-Dear-Comrade.webp"
-                alt="Book two cover"
-                onerror="this.src='assets/images/book-placeholder.svg'">
-            </a>
-
-            <span class="book-cover-caption">CLICK FOR PREVIEW</span>
-
-          </div>
-
-
-          <div class="book-information">
-
-            <span class="book-category">POLITICAL LITERATURE / PUBLICATIONS</span>
-
-            <h2>Book title two</h2>
-
-            <p class="book-author">by Author name</p>
-
-            <div class="book-description">
-              <p>
-                Add the introduction of this publication here. Introduce
-                its subject, historical context and contribution to
-                political discussion.
-              </p>
-            </div>
-
-
-            <div class="book-metadata">
-
-              <div>
-                <span>AUTHOR</span>
-                <strong>Author name</strong>
-              </div>
-
-              <div>
-                <span>PUBLISHER</span>
-                <strong>Publisher name</strong>
-              </div>
-
-              <div>
-                <span>LANGUAGE</span>
-                <strong>Urdu / English</strong>
-              </div>
-
-              <div>
-                <span>FORMAT</span>
-                <strong>PDF / Print</strong>
-              </div>
-
-              <div>
-                <span>COLLECTION</span>
-                <strong>NSF Library</strong>
-              </div>
-
-              <div>
-                <span>ACCESS</span>
-                <strong>Open Reading</strong>
-              </div>
-
-            </div>
-
-
-            <div class="book-actions">
-
-              <a href="#" class="book-read-link" target="_blank" rel="noopener noreferrer">
-                Read publication <span>↗</span>
-              </a>
-
-              <a href="#" class="book-download-link" download>
-                Download PDF
-              </a>
-
-            </div>
-
-          </div>
-
-
-          <nav class="book-navigation" aria-label="Book navigation">
-
-            <a href="#book-01" data-book-nav="0" aria-label="Book one">
-              <img src="assets/images/covers/cover-aurat-aur-tibqati-jedojehad.webp" alt="Book one">
-            </a>
-
-            <a href="#book-02" data-book-nav="1" aria-label="Book two">
-              <img src="assets/images/covers/Cover-Dear-Comrade.webp" alt="Book two">
-            </a>
-
-            <a href="#book-03" data-book-nav="2" aria-label="Book three">
-              <img src="assets/images/covers/cover-mashlahat-ya-jedojehad.webp" alt="Book three">
-            </a>
-
-            <a href="#book-04" data-book-nav="3" aria-label="Book four">
-              <img src="assets/images/covers/cover-tehreek,mazhamat.webp" alt="Book four">
-            </a>
-
-          </nav>
-
+        <div class="book-detail-item">
+          <dt>Language</dt>
+          <dd>English</dd>
         </div>
 
-      </article>
-
-
-
-      <!-- BOOK 03 -->
-      <article class="book-slide" id="book-03" data-book-slide>
-
-        <div class="book-topbar">
-          <span>NSF PAKISTAN</span>
-          <span>BOOK LISTING</span>
-          <span>03 / 04</span>
+        <div class="book-detail-item">
+          <dt>Format</dt>
+          <dd>Paperback / Digital</dd>
         </div>
 
-        <div class="book-content">
-
-          <div class="book-cover-area">
-
-            <a href="#" class="book-cover-link" aria-label="View book cover">
-              <img
-                src="assets/images/covers/cover-mashlahat-ya-jedojehad.webp"
-                alt="Book three cover"
-                onerror="this.src='assets/images/book-placeholder.svg'">
-            </a>
-
-            <span class="book-cover-caption">CLICK FOR PREVIEW</span>
-
-          </div>
-
-
-          <div class="book-information">
-
-            <span class="book-category">POLITICAL LITERATURE / PUBLICATIONS</span>
-
-            <h2>Book title three</h2>
-
-            <p class="book-author">by Author name</p>
-
-            <div class="book-description">
-              <p>
-                Add the introduction of this publication here. Describe
-                its subject and the political questions it explores.
-              </p>
-            </div>
-
-
-            <div class="book-metadata">
-
-              <div>
-                <span>AUTHOR</span>
-                <strong>Author name</strong>
-              </div>
-
-              <div>
-                <span>PUBLISHER</span>
-                <strong>Publisher name</strong>
-              </div>
-
-              <div>
-                <span>LANGUAGE</span>
-                <strong>Urdu / English</strong>
-              </div>
-
-              <div>
-                <span>FORMAT</span>
-                <strong>PDF / Print</strong>
-              </div>
-
-              <div>
-                <span>COLLECTION</span>
-                <strong>NSF Library</strong>
-              </div>
-
-              <div>
-                <span>ACCESS</span>
-                <strong>Open Reading</strong>
-              </div>
-
-            </div>
-
-
-            <div class="book-actions">
-
-              <a href="#" class="book-read-link" target="_blank" rel="noopener noreferrer">
-                Read publication <span>↗</span>
-              </a>
-
-              <a href="#" class="book-download-link" download>
-                Download PDF
-              </a>
-
-            </div>
-
-          </div>
-
-
-          <nav class="book-navigation" aria-label="Book navigation">
-
-            <a href="#book-01" data-book-nav="0" aria-label="Book one">
-              <img src="assets/images/covers/cover-aurat-aur-tibqati-jedojehad.webp" alt="Book one">
-            </a>
-
-            <a href="#book-02" data-book-nav="1" aria-label="Book two">
-              <img src="assets/images/covers/Cover-Dear-Comrade.webp" alt="Book two">
-            </a>
-
-            <a href="#book-03" data-book-nav="2" aria-label="Book three">
-              <img src="assets/images/covers/cover-mashlahat-ya-jedojehad.webp" alt="Book three">
-            </a>
-
-            <a href="#book-04" data-book-nav="3" aria-label="Book four">
-              <img src="assets/images/covers/cover-tehreek,mazhamat.webp" alt="Book four">
-            </a>
-
-          </nav>
-
+        <div class="book-detail-item">
+          <dt>Pages</dt>
+          <dd>000 Pages</dd>
         </div>
 
-      </article>
-
-
-
-      <!-- BOOK 04 -->
-      <article class="book-slide" id="book-04" data-book-slide>
-
-        <div class="book-topbar">
-          <span>NSF PAKISTAN</span>
-          <span>BOOK LISTING</span>
-          <span>04 / 04</span>
+        <div class="book-detail-item">
+          <dt>ISBN</dt>
+          <dd>ISBN Number</dd>
         </div>
 
-        <div class="book-content">
-
-          <div class="book-cover-area">
-
-            <a href="#" class="book-cover-link" aria-label="View book cover">
-              <img
-                src="assets/images/covers/cover-tehreek,mazhamat.webp"
-                alt="Book four cover"
-                onerror="this.src='assets/images/book-placeholder.svg'">
-            </a>
-
-            <span class="book-cover-caption">CLICK FOR PREVIEW</span>
-
-          </div>
-
-
-          <div class="book-information">
-
-            <span class="book-category">POLITICAL LITERATURE / PUBLICATIONS</span>
-
-            <h2>Book title four</h2>
-
-            <p class="book-author">by Author name</p>
-
-            <div class="book-description">
-              <p>
-                Add the introduction of this publication here. Explain
-                the ideas, subject and relevance of this work to
-                political education.
-              </p>
-            </div>
-
-
-            <div class="book-metadata">
-
-              <div>
-                <span>AUTHOR</span>
-                <strong>Author name</strong>
-              </div>
-
-              <div>
-                <span>PUBLISHER</span>
-                <strong>Publisher name</strong>
-              </div>
-
-              <div>
-                <span>LANGUAGE</span>
-                <strong>Urdu / English</strong>
-              </div>
-
-              <div>
-                <span>FORMAT</span>
-                <strong>PDF / Print</strong>
-              </div>
-
-              <div>
-                <span>COLLECTION</span>
-                <strong>NSF Library</strong>
-              </div>
-
-              <div>
-                <span>ACCESS</span>
-                <strong>Open Reading</strong>
-              </div>
-
-            </div>
-
-
-            <div class="book-actions">
-
-              <a href="#" class="book-read-link" target="_blank" rel="noopener noreferrer">
-                Read publication <span>↗</span>
-              </a>
-
-              <a href="#" class="book-download-link" download>
-                Download PDF
-              </a>
-
-            </div>
-
-          </div>
-
-
-          <nav class="book-navigation" aria-label="Book navigation">
-
-            <a href="#book-01" data-book-nav="0" aria-label="Book one">
-              <img src="assets/images/covers/cover-aurat-aur-tibqati-jedojehad.webp" alt="Book one">
-            </a>
-
-            <a href="#book-02" data-book-nav="1" aria-label="Book two">
-              <img src="assets/images/covers/Cover-Dear-Comrade.webp" alt="Book two">
-            </a>
-
-            <a href="#book-03" data-book-nav="2" aria-label="Book three">
-              <img src="assets/images/covers/cover-mashlahat-ya-jedojehad.webp" alt="Book three">
-            </a>
-
-            <a href="#book-04" data-book-nav="3" aria-label="Book four">
-              <img src="assets/images/covers/cover-tehreek,mazhamat.webp" alt="Book four">
-            </a>
-
-          </nav>
-
+        <div class="book-detail-item">
+          <dt>Category</dt>
+          <dd>Political Literature</dd>
         </div>
 
-      </article>
-
+      </dl>
 
     </section>
 
+
+    <!-- AUTHOR -->
+
+    <section class="book-author">
+
+      <div class="author-photo">
+        <img src="https://placehold.co/200x200/cccccc/222222?text=Author"
+             alt="Author portrait">
+      </div>
+
+      <div class="author-information">
+
+        <p class="eyebrow">ABOUT THE AUTHOR</p>
+
+        <h2>Author Name</h2>
+
+        <p>
+          Write a short introduction to the author here.
+          Include their intellectual contributions, political
+          work, publications and relevant background.
+        </p>
+
+      </div>
+
+    </section>
+
+  </section>
+
+
+  <!-- =================================
+       URDU CONTENT
+       ================================= -->
+
+  <section
+    class="book-language-content urdu-book-content"
+    id="urduBook"
+    role="tabpanel"
+    aria-labelledby="urduTab"
+    lang="ur"
+    dir="rtl"
+    hidden>
+
+    <header class="book-heading">
+
+      <p class="eyebrow">منتخب مطالعہ</p>
+
+      <h1 class="urdu-heading">
+        کتاب کا عنوان یہاں لکھیں
+      </h1>
+
+      <p class="book-author-line urdu">
+        مصنف: <strong>مصنف کا نام</strong>
+      </p>
+
+      <div class="book-description">
+
+        <p>
+          یہاں کتاب کا تعارف اور تفصیل لکھی جائے گی۔
+          کتاب کے موضوع، تاریخی پس منظر، سیاسی اہمیت
+          اور اس میں زیر بحث سوالات کا تعارف کروائیں۔
+        </p>
+
+        <p>
+          ضرورت کے مطابق مزید پیراگراف شامل کیے جا سکتے ہیں۔
+        </p>
+
+      </div>
+
+    </header>
+
+
+    <!-- ACCESS -->
+
+    <section class="book-access">
+
+      <div class="book-read">
+
+        <h2>کتاب کا مطالعہ کریں</h2>
+
+        <a href="#" class="button">
+          ابھی پڑھیں
+        </a>
+
+      </div>
+
+      <div class="book-download">
+
+        <h3>دستیاب ڈاؤن لوڈ فارمیٹس</h3>
+
+        <div class="book-format-list">
+
+          <a href="#" class="book-format">
+            <span class="format-icon pdf-icon">PDF</span>
+            <span>پی ڈی ایف ڈاؤن لوڈ کریں</span>
+          </a>
+
+          <a href="#" class="book-format">
+            <span class="format-icon epub-icon">EPUB</span>
+            <span>ای پب ڈاؤن لوڈ کریں</span>
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- DETAILS -->
+
+    <section class="book-metadata">
+
+      <h2>کتاب کی تفصیلات</h2>
+
+      <dl class="book-details-grid">
+
+        <div class="book-detail-item">
+          <dt>مصنف</dt>
+          <dd>مصنف کا نام</dd>
+        </div>
+
+        <div class="book-detail-item">
+          <dt>ناشر</dt>
+          <dd>ناشر کا نام</dd>
+        </div>
+
+        <div class="book-detail-item">
+          <dt>اشاعت کی تاریخ</dt>
+          <dd>مہینہ، سال</dd>
+        </div>
+
+        <div class="book-detail-item">
+          <dt>زبان</dt>
+          <dd>اردو</dd>
+        </div>
+
+        <div class="book-detail-item">
+          <dt>فارمیٹ</dt>
+          <dd>طبع شدہ / ڈیجیٹل</dd>
+        </div>
+
+        <div class="book-detail-item">
+          <dt>صفحات</dt>
+          <dd>000 صفحات</dd>
+        </div>
+
+        <div class="book-detail-item">
+          <dt>آئی ایس بی این</dt>
+          <dd>ISBN Number</dd>
+        </div>
+
+        <div class="book-detail-item">
+          <dt>موضوع</dt>
+          <dd>سیاسی ادب</dd>
+        </div>
+
+      </dl>
+
+    </section>
+
+
+    <!-- AUTHOR -->
+
+    <section class="book-author">
+
+      <div class="author-photo">
+        <img src="https://placehold.co/200x200/cccccc/222222?text=Author"
+             alt="مصنف کی تصویر">
+      </div>
+
+      <div class="author-information">
+
+        <p class="eyebrow">مصنف کا تعارف</p>
+
+        <h2>مصنف کا نام</h2>
+
+        <p>
+          یہاں مصنف کا مختصر تعارف لکھیں۔
+          ان کی علمی و سیاسی خدمات، تصانیف اور
+          متعلقہ پس منظر کا ذکر کریں۔
+        </p>
+
+      </div>
+
+    </section>
+
+  </section>
+
+</article>
+
+</div>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="contact-shade"></div>
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <!-- <p class="eyebrow">Contact</p> -->
+          <h2>Join Our Movement!</h2>
+          <h2 class="urdu urdu-heading" lang="ur" dir="rtl">طالبِ علم</h2>
+
+          <p>Have questions or want to get involved? Contact us to learn more about our work and activities.</p>
+          <ul class="contact-details">
+            <li><a href="tel:+920000000000">+92 000 000 0000</a></li>
+            <li><a href="mailto:info@nsfpakistan.com">info@nsfpakistan.com</a></li>
+            <!-- <li>NSF Pakistan · Pakistan</li> -->
+          </ul>
+          <div class="map-panel">
+  <iframe
+    src="https://www.google.com/maps?q=31.5313323,74.3183222&z=15&output=embed"
+    width="100%"
+    height="100%"
+    style="border:0;"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade"
+    title="NSF Pakistan location">
+  </iframe>
+
+  <a
+    href="https://maps.app.goo.gl/YueSGmxZgDXAwGtf6"
+    target="_blank"
+    rel="noopener">
+    Open in Google Maps 
+  </a>
+</div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <h2>Drop us a line</h2>
+          <label for="name">Your name <span>*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <label for="email">Your email <span>*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+          <button class="button" type="submit">Submit</button>
+          <!-- <p class="form-note" id="form-note" aria-live="polite">This demo form needs to be connected to a form service or your own backend before it can send messages.</p> -->
+        </form>
+      </div>
+    </section>
   </main>
 
-
-  <!-- FOOTER -->
-  <footer class="books-footer">
-
-    <a href="index.html">NSF PAKISTAN</a>
-
-    <span>Political education. Collective struggle.</span>
-
-    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
-      BACK TO TOP ↑
-    </a>
-
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><h2>Work With Us</h2><a href="#contact">About us</a><a href="#contact">Contact</a><a href="#fronts">Affiliated fronts</a><a href="#books">Publications</a></div>
+      <p>Copyright © <span id="year"></span> · National Students Federation Pakistan</p>
+    </div>
   </footer>
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+</main>
 
 
-  <!-- BOOK NAVIGATION SCRIPT -->
-  <script src="assets/js/books.js"></script>
+<!-- ==========================================
+     JAVASCRIPT
+     ========================================== -->
+
+<script>
+
+/* LANGUAGE SWITCHING */
+
+(function () {
+
+  const tabs = document.querySelectorAll('.book-language-btn');
+
+  const panels = document.querySelectorAll('.book-language-content');
+
+  function switchLanguage(language) {
+
+    tabs.forEach(function(tab) {
+
+      const active = tab.dataset.language === language;
+
+      tab.classList.toggle('active', active);
+
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+
+    });
+
+    panels.forEach(function(panel) {
+
+      const active = panel.id === language + 'Book';
+
+      panel.hidden = !active;
+
+      panel.classList.toggle('active', active);
+
+    });
+
+  }
+
+  tabs.forEach(function(tab) {
+
+    tab.addEventListener('click', function() {
+
+      switchLanguage(this.dataset.language);
+
+    });
+
+  });
+
+  // Ensure initial state is correct
+  switchLanguage('english');
+
+})();
+
+
+/* SIDEBAR CAROUSEL */
+
+(function() {
+
+  const carousel = document.getElementById('bookCarousel');
+
+  const previous = document.getElementById('bookScrollPrev');
+
+  const next = document.getElementById('bookScrollNext');
+
+  if (!carousel || !previous || !next) return;
+
+  previous.addEventListener('click', function() {
+
+    carousel.scrollBy({
+      left: -200,
+      behavior: 'smooth'
+    });
+
+  });
+
+  next.addEventListener('click', function() {
+
+    carousel.scrollBy({
+      left: 200,
+      behavior: 'smooth'
+    });
+
+  });
+
+})();
+
+</script>
 
 </body>
 </html>

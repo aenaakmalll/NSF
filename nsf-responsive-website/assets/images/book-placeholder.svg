@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
-<rect width="600" height="800" fill="#ece8df"/><rect x="30" y="30" width="540" height="740" fill="none" stroke="#d91d16" stroke-width="8"/>
-<path d="M70 610 L530 190 M70 690 L530 270" stroke="#d91d16" stroke-width="18" opacity=".25"/>
-<text x="300" y="360" text-anchor="middle" font-family="Arial" font-size="46" fill="#111">BOOK COVER</text>
-<text x="300" y="425" text-anchor="middle" font-family="Arial" font-size="22" fill="#555">Replace with your image</text>
-</svg>

@@ -748,28 +748,26 @@ function initSyllabusTabs() {
    11. CONTACT FORM — FORMSUBMIT
 ========================================================= */
 
-function initContactForm() {
-  const form = $(NSF.selectors.contactForm);
 
+function initContactForm() {
+  const form = $("#contact-form");
   const note = $("#form-note");
 
   if (!form) return;
 
-  // Create a honeypot field to catch basic automated spam.
+  // Prevent duplicate initialization.
+  if (form.dataset.initialized === "true") return;
+  form.dataset.initialized = "true";
 
+  // Honeypot field for basic spam protection.
   if (!$("#_honey", form)) {
     const honeypot = document.createElement("input");
 
     honeypot.type = "text";
-
     honeypot.name = "_honey";
-
     honeypot.id = "_honey";
-
     honeypot.tabIndex = -1;
-
     honeypot.autocomplete = "off";
-
     honeypot.setAttribute("aria-hidden", "true");
 
     honeypot.style.cssText =
@@ -778,68 +776,55 @@ function initContactForm() {
     form.appendChild(honeypot);
   }
 
+  // Email subject.
+  if (!$('input[name="_subject"]', form)) {
+    const subject = document.createElement("input");
 
-  // Add submission configuration.
+    subject.type = "hidden";
+    subject.name = "_subject";
+    subject.value = "New enquiry — NSF Pakistan website";
 
-  const subject = document.createElement("input");
-
-  subject.type = "hidden";
-
-  subject.name = "_subject";
-
-  subject.value = "New enquiry — NSF Pakistan website";
-
-  form.appendChild(subject);
-
+    form.appendChild(subject);
+  }
 
   const submitButton = $('button[type="submit"]', form);
+  const originalButtonText = submitButton?.textContent || "Submit";
 
-  const originalButtonText = submitButton
-    ? submitButton.textContent
-    : "Submit";
-
-
+  // Display form status.
   function updateMessage(message, type) {
     if (!note) return;
 
     note.textContent = message;
 
-    note.classList.remove(
-      "success",
-      "error",
-      "loading"
-    );
-
+    note.classList.remove("success", "error", "loading");
     note.classList.add(type);
   }
 
-
+  // Submit form.
   listen(form, "submit", async event => {
     event.preventDefault();
 
-    // Browser-native validation.
-
+    // Validate required fields.
     if (!form.reportValidity()) return;
 
-    // Honeypot check.
-
+    // Check honeypot.
     if ($("#_honey", form)?.value.trim()) {
+      console.warn("Contact form: Spam submission blocked.");
       return;
     }
 
     const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
 
-    const payload = Object.fromEntries(
-      formData.entries()
-    );
-
-    // Do not send the honeypot field.
-
+    // Remove honeypot from submitted data.
     delete payload._honey;
 
+    // Add page URL.
+    payload._url = window.location.href;
+
+    // Disable button while sending.
     if (submitButton) {
       submitButton.disabled = true;
-
       submitButton.textContent = "Sending...";
     }
 
@@ -848,31 +833,30 @@ function initContactForm() {
       "loading"
     );
 
-
     try {
       const response = await fetch(
         "https://formsubmit.co/ajax/aenaakmal@gmail.com",
         {
           method: "POST",
-
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
-
           body: JSON.stringify(payload)
         }
       );
 
-      if (!response.ok) {
-        throw new Error("Submission failed.");
-      }
-
       const result = await response.json();
 
-      if (result.success === "false" || result.success === false) {
+      // Log FormSubmit's response for debugging.
+      console.log("FormSubmit response:", result);
+
+      if (
+        !response.ok ||
+        String(result.success).toLowerCase() !== "true"
+      ) {
         throw new Error(
-          result.message || "Unable to submit your message."
+          result.message || "Your message could not be submitted."
         );
       }
 
@@ -884,7 +868,7 @@ function initContactForm() {
       form.reset();
 
     } catch (error) {
-      console.error("NSF contact form:", error);
+      console.error("Contact form error:", error);
 
       updateMessage(
         "We couldn't send your message. Please try again or email aenaakmal@gmail.com directly.",
@@ -894,12 +878,12 @@ function initContactForm() {
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
-
         submitButton.textContent = originalButtonText;
       }
     }
   });
 }
+
 
 
 /* =========================================================
@@ -1123,3 +1107,95 @@ if (document.readyState === "loading") {
   initNSFWebsite();
 
 }
+
+
+// books page js
+
+
+/* ==========================================
+   NSF BOOK PAGE INTERACTIONS
+   ========================================== */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  // LANGUAGE SWITCHING
+
+  const languageButtons = document.querySelectorAll(
+    '.book-language-btn'
+  );
+
+  const languagePanels = document.querySelectorAll(
+    '.book-language-content'
+  );
+
+  languageButtons.forEach(button => {
+
+    button.addEventListener('click', function () {
+
+      const selectedLanguage = this.dataset.language;
+
+      // Update buttons
+      languageButtons.forEach(tab => {
+
+        const isActive = tab === this;
+
+        tab.classList.toggle('active', isActive);
+
+        tab.setAttribute(
+          'aria-selected',
+          isActive ? 'true' : 'false'
+        );
+
+      });
+
+      // Switch language panels
+      languagePanels.forEach(panel => {
+
+        const isSelected =
+          panel.id === selectedLanguage + 'Book';
+
+        panel.hidden = !isSelected;
+
+        panel.classList.toggle('active', isSelected);
+
+      });
+
+    });
+
+  });
+
+
+  // BOOK CAROUSEL CONTROLS
+
+  const bookCarousel = document.getElementById('bookCarousel');
+
+  const prevButton = document.getElementById('bookScrollPrev');
+
+  const nextButton = document.getElementById('bookScrollNext');
+
+  if (bookCarousel && prevButton && nextButton) {
+
+    prevButton.addEventListener('click', () => {
+
+      bookCarousel.scrollBy({
+        left: -200,
+        behavior: 'smooth'
+      });
+
+    });
+
+    nextButton.addEventListener('click', () => {
+
+      bookCarousel.scrollBy({
+        left: 200,
+        behavior: 'smooth'
+      });
+
+    });
+
+  }
+
+});
+
+// library carousel
+

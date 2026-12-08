@@ -12,26 +12,36 @@
 </head>
 <body>
   <!-- Header: replace the logo file in assets/images/ to use your own mark. -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="NSF Pakistan home">
-        <img src="assets/images/logos/nsf-logo.jfif" alt="NSF Pakistan logo" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
-        <!-- <span class="brand-fallback" hidden>NSF<br><small>PAKISTAN</small></span> -->
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
-      </button>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#documents">Documents</a>
-        <a href="#fronts">Our fronts</a>
-        <a href="#magazine">Magazine</a>
-        <a href="#books">Books</a>
-        <a href="#syllabus">Syllabus</a>
-        <a href="#contact" class="nav-contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<header class="site-header" id="top">
+  <div class="container header-inner">
 
+    <!-- Left logo -->
+    <a class="brand" href="#top" aria-label="NSF Pakistan home">
+      <img src="assets/images/logos/nsf-logo.jfif" alt="NSF Pakistan logo">
+    </a>
+
+    <!-- Mobile menu -->
+    <button class="menu-toggle" type="button"
+      aria-expanded="false" aria-controls="main-nav">
+      ☰
+    </button>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#documents">Documents</a>
+      <a href="#fronts">Our fronts</a>
+      <a href="#magazine">Magazine</a>
+      <a href="#books">Books</a>
+      <a href="#syllabus">Syllabus</a>
+    </nav>
+
+    <!-- Right logo -->
+    <a class="brand right-brand" href="#top" aria-label="NSF Pakistan home">
+      <img src="assets/images/logos/Karwan-e-Maoism-logo-removebg-preview.png" alt="NSF Pakistan logo">
+    </a>
+
+  </div>
+</header>
   <main>
     <!-- HERO -->
     <section class="hero">
@@ -146,25 +156,422 @@
     </section>
 
     <!-- BOOKS -->
-    <section class="section dark-section books-section" id="books">
-      <div class="container">
-        <div class="section-heading centered light-heading">
-          <h2>Books</h2>
-           <h2 class="urdu urdu-heading" lang="ur" dir="rtl">طالبِ علم</h2>
+    
+<!-- ================= BOOKS SECTION ================= -->
 
-          <p>Reading material for political education, discussion and collective study.</p>
-        </div>
-        <div class="book-grid">
+<section class="section dark-section books-section" id="books">
+
+  <div class="container">
+
+    <!-- SECTION HEADING -->
+    <div class="section-heading centered light-heading">
+      <h2>Books</h2>
+      <h2 class="urdu urdu-heading" lang="ur" dir="rtl">طالبِ علم</h2>
+      <p>Reading material for political education, discussion and collective study.</p>
+    </div>
+
+    <!-- BOOK CAROUSEL -->
+    <div class="books-carousel">
+
+      <!-- PREVIOUS BUTTON -->
+      <button class="books-arrow books-prev" type="button" aria-label="Previous books">
+        &laquo;
+      </button>
+
+      <!-- VIEWPORT -->
+      <div class="books-viewport">
+
+        <!-- SLIDING TRACK -->
+        <div class="books-track">
+
+          <!-- BOOK 1 -->
           <article class="book-card">
             <a href="#">
-            <img src="assets/images/covers/cover-aurat-aur-tibqati-jedojehad.webp" alt="Book cover one" onerror="this.src='assets/images/book-placeholder.svg'"></a><h3>Book title one</h3><p>Author / Publisher</p>
-            <a class="button button-small" href="#">Read more</a></article>
-          <article class="book-card"><a href="#"><img src="assets/images/covers/Cover-Dear-Comrade.webp" alt="Book cover two" onerror="this.src='assets/images/book-placeholder.svg'"></a><h3>Book title two</h3><p>Author / Publisher</p><a class="button button-small" href="#">Read more</a></article>
-          <article class="book-card"><a href="#"><img src="assets/images/covers/cover-mashlahat-ya-jedojehad.webp" alt="Book cover three" onerror="this.src='assets/images/book-placeholder.svg'"></a><h3>Book title three</h3><p>Author / Publisher</p><a class="button button-small" href="#">Read more</a></article>
-          <article class="book-card"><a href="#"><img src="assets/images/covers/cover-tehreek,mazhamat.webp" alt="Book cover four" onerror="this.src='assets/images/book-placeholder.svg'"></a><h3>Book title four</h3><p>Author / Publisher</p><a class="button button-small" href="#">Read more</a></article>
+              <img
+                src="assets/images/covers/cover-aurat-aur-tibqati-jedojehad.webp"
+                alt="Aurat Aur Tibqati Jedojehad book cover"
+                onerror="this.src='assets/images/book-placeholder.svg'">
+            </a>
+            <h3>Book title one</h3>
+            <p>Author / Publisher</p>
+
+
+          
+        <!-- Download button -->
+        <a href="https://drive.google.com/file/d/1jHcpMpzZPP13m6ID2HfJw3qP9OLFy1gf/view?usp=sharing"
+          class="download-link"
+           target="_blank"
+          rel="noopener noreferrer"
+          download>
+          Download PDF
+        </a>
+            <a class="button button-small" href="#">Read more</a>
+          </article>
+
+          <!-- BOOK 2 -->
+          <article class="book-card">
+            <a href="#">
+              <img
+                src="assets/images/covers/Cover-Dear-Comrade.webp"
+                alt="Dear Comrade book cover"
+                onerror="this.src='assets/images/book-placeholder.svg'">
+            </a>  
+            <h3>Book title two</h3>
+            <p>Author / Publisher</p>
+
+              <!-- Download button -->
+        <a href="https://drive.google.com/file/d/1AO_8n9oT19aFGUMBdKuHsFMsfbj5el6X/view?usp=sharing"
+          class="download-link"
+           target="_blank"
+          rel="noopener noreferrer"
+          download>
+          Download PDF
+        </a>
+            <a class="button button-small" href="#">Read more</a>
+          </article>
+
+          <!-- BOOK 3 -->
+          <article class="book-card">
+            <a href="#">
+              <img
+                src="assets/images/covers/cover-mashlahat-ya-jedojehad.webp"
+                alt="Mashlahat Ya Jedojehad book cover"
+                onerror="this.src='assets/images/book-placeholder.svg'">
+            </a>
+            <h3>Book title three</h3>
+            <p>Author / Publisher</p>
+
+               <!-- Download button -->
+        <a href="https://drive.google.com/file/d/1Pig9bx-EwE2ivPaPXz3RVl5rwAmVgh-k/view?usp=drive_link"
+          class="download-link"
+           target="_blank"
+          rel="noopener noreferrer"
+          download>
+          Download PDF
+        </a>
+
+            <a class="button button-small" href="#">Read more</a>
+          </article>
+
+          <!-- BOOK 4 -->
+          <article class="book-card">
+            <a href="#">
+              <img
+                src="assets/images/covers/cover-tehreek,mazhamat.webp"
+                alt="Tehreek Mazhamat book cover"
+                onerror="this.src='assets/images/book-placeholder.svg'">
+            </a>
+            <h3>Book title four</h3>
+            <p>Author / Publisher</p>
+
+            <!-- Download button -->
+        <a href="https://drive.google.com/file/d/1jDSD-E9DZHnYUZKYCkc5LxwpX8z34d84/view?usp=drive_link"
+          class="download-link"
+           target="_blank"
+          rel="noopener noreferrer"
+          download>
+          Download PDF
+        </a>
+
+
+            <a class="button button-small" href="#">Read more</a>
+          </article>
+
+          <!-- ADD MORE BOOKS HERE -->
+
+          <!-- <article class="book-card">
+            <a href="#">
+              <img
+                src="assets/images/book-placeholder.svg"
+                alt="Book cover five">
+            </a>
+            <h3>Book title five</h3>
+            <p>Author / Publisher</p>
+            <a class="button button-small" href="#">Read more</a>
+          </article> -->
+
         </div>
       </div>
-    </section>
+
+      <!-- NEXT BUTTON -->
+      <button class="books-arrow books-next" type="button" aria-label="Next books">
+       &raquo;
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+/* =================================
+   BOOKS CAROUSEL
+================================= */
+
+.books-carousel,
+.books-carousel * {
+  box-sizing: border-box;
+}
+
+.books-carousel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 30px;
+}
+
+/* VIEWPORT */
+
+.books-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* SLIDING TRACK */
+
+.books-track {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  width: 100%;
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+/* BOOK CARDS */
+
+.books-track .book-card {
+  flex: 0 0 calc((100% - 66px) / 4);
+  width: calc((100% - 66px) / 4);
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+/* BOOK COVERS */
+
+.books-track .book-card > a:first-child {
+  display: block;
+  width: 100%;
+}
+
+.books-track .book-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* BOOK TITLES */
+
+.books-track .book-card h3 {
+  margin: 14px 0 6px;
+  color: var(--white);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.books-track .book-card p {
+  margin: 0 0 12px;
+  color: #c4c0ba;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* ARROWS */
+
+.books-arrow {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: transparent;
+  color: var(--white);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.books-arrow:hover:not(:disabled) {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.books-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+
+/* =================================
+   TABLETS
+================================= */
+
+@media (max-width: 900px) {
+
+  .books-track {
+    gap: 18px;
+  }
+
+  .books-track .book-card {
+    flex-basis: calc((100% - 18px) / 2);
+    width: calc((100% - 18px) / 2);
+  }
+
+}
+
+
+/* =================================
+   SMALL TABLETS
+================================= */
+
+@media (max-width: 767px) {
+
+  .books-carousel {
+    gap: 9px;
+    margin-top: 24px;
+  }
+
+  .books-track {
+    gap: 14px;
+  }
+
+  .books-track .book-card {
+    flex-basis: calc((100% - 14px) / 2);
+    width: calc((100% - 14px) / 2);
+  }
+
+  .books-arrow {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+}
+
+
+/* =================================
+   MOBILE PHONES
+================================= */
+
+@media (max-width: 480px) {
+
+  .books-track .book-card {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .books-track .book-card img {
+    max-height: 350px;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+  }
+
+  .books-track .book-card h3 {
+    font-size: 0.88rem;
+  }
+
+  .books-track .book-card p {
+    font-size: 0.75rem;
+  }
+
+  .books-arrow {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+
+}
+
+</style>
+
+
+<script>
+
+/* =================================
+   BOOKS CAROUSEL JAVASCRIPT
+================================= */
+
+document.querySelectorAll('.books-carousel').forEach(carousel => {
+
+  const track = carousel.querySelector('.books-track');
+  const cards = Array.from(track.querySelectorAll('.book-card'));
+
+  const prev = carousel.querySelector('.books-prev');
+  const next = carousel.querySelector('.books-next');
+
+  let currentIndex = 0;
+
+  function getVisibleBooks() {
+
+    if (window.innerWidth <= 480) return 1;
+    if (window.innerWidth <= 900) return 2;
+
+    return 4;
+
+  }
+
+  function updateBooksCarousel() {
+
+    if (!cards.length) return;
+
+    const visible = Math.min(getVisibleBooks(), cards.length);
+
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+    const cardWidth = cards[0].getBoundingClientRect().width;
+
+    const maxIndex = Math.max(0, cards.length - visible);
+
+    currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+
+    const distance = currentIndex * (cardWidth + gap);
+
+    track.style.transform = `translateX(-${distance}px)`;
+
+    prev.disabled = currentIndex === 0;
+    next.disabled = currentIndex >= maxIndex;
+
+  }
+
+  next.addEventListener('click', () => {
+
+    currentIndex++;
+    updateBooksCarousel();
+
+  });
+
+  prev.addEventListener('click', () => {
+
+    currentIndex--;
+    updateBooksCarousel();
+
+  });
+
+  window.addEventListener('resize', updateBooksCarousel);
+
+  updateBooksCarousel();
+
+});
+
+</script>
+
+<!-- =============== END BOOKS CAROUSEL =============== -->
+
 
     <!-- SYLLABUS -->
     <section class="syllabus-band" id="syllabus">
@@ -192,18 +599,278 @@
           <a href="#">Books <span>›</span></a>
           <a href="#">Ideological syllabus <span>›</span></a>
         </aside>
-        <div class="article-grid">
-          <article class="article-card">
-            <img src="assets/images/blog.jpg" alt="Flags at a political gathering">
-            <h3>Proletariat of Pakistani Society: Analysis</h3>
-            <a class="button button-small" href="#">Read more</a>
-          </article>
-          <article class="article-card">
-            <img src="assets/images/blog.jpg" alt="A protest sign at a demonstration">
-            <h3>Why Is It Important to Participate in Politics</h3>
-            <a class="button button-small" href="#">Read more</a>
-          </article>
-        </div>
+          
+<!-- ================= BLOG CAROUSEL ================= -->
+
+<section class="blogs-carousel-section">
+
+  <div class="blogs-carousel">
+
+    <!-- PREVIOUS BUTTON -->
+    <button class="blogs-arrow blogs-prev" type="button" aria-label="Previous blogs">
+      &laquo;
+    </button>
+
+    <!-- VIEWPORT -->
+    <div class="blogs-viewport">
+
+      <!-- SLIDING TRACK -->
+      <div class="blogs-track">
+
+        <!-- NEWEST BLOG FIRST -->
+        <article class="article-card">
+          <img src="assets/images/blog.jpg" alt="Flags at a political gathering">
+          <h3>Proletariat of Pakistani Society: Analysis</h3>
+          <a class="button button-small" href="#">Read more</a>
+        </article>
+
+        <article class="article-card">
+          <img src="assets/images/blog.jpg" alt="A protest sign at a demonstration">
+          <h3>Why Is It Important to Participate in Politics</h3>
+          <a class="button button-small" href="#">Read more</a>
+        </article>
+
+        <article class="article-card">
+          <img src="assets/images/blog.jpg" alt="Blog cover">
+          <h3>Third Blog Title</h3>
+          <a class="button button-small" href="#">Read more</a>
+        </article>
+
+        <article class="article-card">
+          <img src="assets/images/blog.jpg" alt="Blog cover">
+          <h3>Fourth Blog Title</h3>
+          <a class="button button-small" href="#">Read more</a>
+        </article>
+
+        <article class="article-card">
+          <img src="assets/images/blog.jpg" alt="Blog cover">
+          <h3>Fifth Blog Title</h3>
+          <a class="button button-small" href="#">Read more</a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- NEXT BUTTON -->
+    <button class="blogs-arrow blogs-next" type="button" aria-label="Next blogs">
+     &raquo;
+    </button>
+
+  </div>
+
+</section>
+
+
+<style>
+
+/* ================= BLOG CAROUSEL ================= */
+
+.blogs-carousel-section {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.blogs-carousel,
+.blogs-carousel * {
+  box-sizing: border-box;
+}
+
+.blogs-carousel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.blogs-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.blogs-track {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+/* BLOG CARDS */
+
+.blogs-track .article-card {
+  flex: 0 0 calc((100% - 20px) / 2);
+  width: calc((100% - 20px) / 2);
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+
+.blogs-track .article-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.blogs-track .article-card h3 {
+  margin: 0;
+  padding: 14px;
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* NAVIGATION ARROWS */
+
+.blogs-arrow {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.blogs-arrow:hover:not(:disabled) {
+  background: var(--red);
+  color: var(--white);
+}
+
+.blogs-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* TABLETS */
+
+@media (max-width: 767px) {
+
+  .blogs-carousel {
+    gap: 9px;
+  }
+
+  .blogs-track {
+    gap: 14px;
+  }
+
+  .blogs-track .article-card {
+    flex-basis: calc((100% - 14px) / 2);
+    width: calc((100% - 14px) / 2);
+  }
+
+  .blogs-arrow {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 480px) {
+
+  .blogs-track .article-card {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .blogs-track .article-card img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .blogs-track .article-card h3 {
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+
+  .blogs-arrow {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+
+}
+
+</style>
+
+
+<script>
+
+/* ================= BLOG CAROUSEL JS ================= */
+
+document.querySelectorAll('.blogs-carousel').forEach(carousel => {
+
+  const track = carousel.querySelector('.blogs-track');
+  const cards = Array.from(track.querySelectorAll('.article-card'));
+  const prev = carousel.querySelector('.blogs-prev');
+  const next = carousel.querySelector('.blogs-next');
+
+  let currentIndex = 0;
+
+  function getVisibleCards() {
+    return window.matchMedia('(max-width: 480px)').matches ? 1 : 2;
+  }
+
+  function updateCarousel() {
+
+    if (!cards.length) return;
+
+    const visible = getVisibleCards();
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const cardWidth = cards[0].getBoundingClientRect().width;
+
+    const maxIndex = Math.max(0, cards.length - visible);
+
+    currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+
+    track.style.transform =
+      `translateX(-${currentIndex * (cardWidth + gap)}px)`;
+
+    prev.disabled = currentIndex === 0;
+    next.disabled = currentIndex === maxIndex;
+
+  }
+
+  next.addEventListener('click', () => {
+    currentIndex++;
+    updateCarousel();
+  });
+
+  prev.addEventListener('click', () => {
+    currentIndex--;
+    updateCarousel();
+  });
+
+  window.addEventListener('resize', updateCarousel);
+
+  updateCarousel();
+
+});
+
+</script>
+
+<!-- =============== END BLOG CAROUSEL =============== -->
+
+
+
+
+
       </div>
     </section>
 
@@ -241,18 +908,46 @@
     Open in Google Maps 
   </a>
 </div>
-        </div>
-        <form class="contact-form" id="contact-form">
-          <h2>Drop us a line</h2>
-          <label for="name">Your name <span>*</span></label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-          <label for="email">Your email <span>*</span></label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <label for="message">Your message</label>
-          <textarea id="message" name="message" rows="4"></textarea>
-          <button class="button" type="submit">Submit</button>
-          <!-- <p class="form-note" id="form-note" aria-live="polite">This demo form needs to be connected to a form service or your own backend before it can send messages.</p> -->
-        </form>
+</div>
+       
+<form class="contact-form" id="contact-form">
+  <h2>Drop us a line</h2>
+
+  <label for="name">Your name <span>*</span></label>
+  <input
+    id="name"
+    name="name"
+    type="text"
+    autocomplete="name"
+    required
+  >
+
+  <label for="email">Your email <span>*</span></label>
+  <input
+    id="email"
+    name="email"
+    type="email"
+    autocomplete="email"
+    required
+  >
+
+  <label for="message">Your message</label>
+  <textarea
+    id="message"
+    name="message"
+    rows="4"
+  ></textarea>
+
+  <button class="button" type="submit">Submit</button>
+
+  <p
+    class="form-note"
+    id="form-note"
+    aria-live="polite"
+    role="status"
+  ></p>
+</form>
+
       </div>
     </section>
   </main>
@@ -264,5 +959,7 @@
     </div>
   </footer>
   <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+
 </body>
 </html>
