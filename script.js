@@ -1044,7 +1044,7 @@ function initNSFWebsite() {
 
   initNavigation();
 
-  initHeaderScroll();
+  // initHeaderScroll();
 
   initScrollReveal();
 
