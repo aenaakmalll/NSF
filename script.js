@@ -749,9 +749,10 @@ function initSyllabusTabs() {
 ========================================================= */
 
 
+
 function initContactForm() {
-  const form = $("#contact-form");
-  const note = $("#form-note");
+  const form = document.getElementById("contact-form");
+  const note = document.getElementById("form-note");
 
   if (!form) return;
 
@@ -760,7 +761,7 @@ function initContactForm() {
   form.dataset.initialized = "true";
 
   // Honeypot field for basic spam protection.
-  if (!$("#_honey", form)) {
+  if (!form.querySelector("#_honey")) {
     const honeypot = document.createElement("input");
 
     honeypot.type = "text";
@@ -776,19 +777,12 @@ function initContactForm() {
     form.appendChild(honeypot);
   }
 
-  // Email subject.
-  if (!$('input[name="_subject"]', form)) {
-    const subject = document.createElement("input");
+  const submitButton = form.querySelector(
+    'button[type="submit"]'
+  );
 
-    subject.type = "hidden";
-    subject.name = "_subject";
-    subject.value = "New enquiry — NSF Pakistan website";
-
-    form.appendChild(subject);
-  }
-
-  const submitButton = $('button[type="submit"]', form);
-  const originalButtonText = submitButton?.textContent || "Submit";
+  const originalButtonText =
+    submitButton?.textContent || "Submit";
 
   // Display form status.
   function updateMessage(message, type) {
@@ -800,29 +794,26 @@ function initContactForm() {
     note.classList.add(type);
   }
 
-  // Submit form.
-  listen(form, "submit", async event => {
+  // Submit through Web3Forms AJAX.
+  form.addEventListener("submit", async event => {
     event.preventDefault();
 
-    // Validate required fields.
     if (!form.reportValidity()) return;
 
-    // Check honeypot.
-    if ($("#_honey", form)?.value.trim()) {
+    // Basic honeypot spam check.
+    const honeypot = form.querySelector("#_honey");
+
+    if (honeypot?.value.trim()) {
       console.warn("Contact form: Spam submission blocked.");
       return;
     }
 
     const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
 
-    // Remove honeypot from submitted data.
-    delete payload._honey;
+    // Do not send the local honeypot field.
+    formData.delete("_honey");
 
-    // Add page URL.
-    payload._url = window.location.href;
-
-    // Disable button while sending.
+    // Prevent duplicate submissions.
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = "Sending...";
@@ -835,33 +826,25 @@ function initContactForm() {
 
     try {
       const response = await fetch(
-        "https://formsubmit.co/ajax/aenaakmal@gmail.com",
+        "https://api.web3forms.com/submit",
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(payload)
+          body: formData
         }
       );
 
       const result = await response.json();
 
-      // Log FormSubmit's response for debugging.
-      console.log("FormSubmit response:", result);
+      console.log("Web3Forms response:", result);
 
-      if (
-        !response.ok ||
-        String(result.success).toLowerCase() !== "true"
-      ) {
+      if (!response.ok || result.success !== true) {
         throw new Error(
           result.message || "Your message could not be submitted."
         );
       }
 
       updateMessage(
-        "Thank you! Your message has been submitted successfully.",
+        "Thank you! Your message has been received successfully.",
         "success"
       );
 
@@ -883,6 +866,7 @@ function initContactForm() {
     }
   });
 }
+
 
 
 
