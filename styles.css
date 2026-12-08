@@ -1331,7 +1331,7 @@ h1, h2, h3, h4 {
 }
 
 .form-note.success {
-  color: #D21407;
+  color: #000000;
 }
 
 .form-note.error {
@@ -1347,6 +1347,17 @@ h1, h2, h3, h4 {
   cursor: not-allowed;
 }
 
+.form-success-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-success-message svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
 
 /* =====================================================================
    15. FOOTER & BACK-TO-TOP BUTTON
