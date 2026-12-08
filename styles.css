@@ -35,7 +35,7 @@
   /* ---- Colors ---- */
   --red:          #d21407;  /* main brand red (buttons, rules, links)   */
   --red-dark:     #a91923;   /* hover red                                 */
-  --red-soft:     #ff858b;   /* link hover on dark backgrounds            */
+  --red-soft:     #D21407;   /* link hover on dark backgrounds            */
   --black:        #171717;   /* dark sections                             */
   --black-card:   #202020;   /* cards on dark sections                    */
   --black-footer: #111111;
@@ -89,7 +89,7 @@
   --doc-cover-height: 245px;
 
   /* ---- Fronts (round logos) ---- */
-  --front-columns:   4;
+  --front-columns:   5;
   --front-logo-size: 104px;
 
   /* ---- Books carousel ---- */
@@ -207,13 +207,15 @@ h1, h2, h3, h4 {
 /* =========================================
    NSF SECONDARY DOWNLOAD BUTTON
 ========================================= */
+/* =========================================
+   DOWNLOAD LINK
+========================================= */
 
 .download-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 9px;
-
   padding: 8px 0;
 
   color: var(--white);
@@ -226,12 +228,15 @@ h1, h2, h3, h4 {
   letter-spacing: 0.09em;
   line-height: 1.5;
   text-transform: uppercase;
-
   text-decoration: none;
+
   cursor: pointer;
 }
 
-/* Animated red underline */
+
+/* =========================================
+   RED UNDERLINE
+========================================= */
 
 .download-link::after {
   content: "";
@@ -243,18 +248,31 @@ h1, h2, h3, h4 {
   height: 2px;
 
   background: var(--red);
-  transform: scaleX(0);
+  transform: scaleX(1);
   transform-origin: left;
-
-  transition: transform 280ms ease;
 }
+
+/* Hover animation: left to right */
 
 .download-link:hover::after,
 .download-link:focus-visible::after {
-  transform: scaleX(1);
+  animation: underline-reveal 350ms ease;
 }
 
-/* Arrow */
+@keyframes underline-reveal {
+  0% {
+    transform: scaleX(0);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+
+/* =========================================
+   DOWNLOAD ARROW
+========================================= */
 
 .download-arrow {
   font-size: 1.1rem;
@@ -265,13 +283,31 @@ h1, h2, h3, h4 {
   transform: translateY(3px);
 }
 
-/* Keyboard accessibility */
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
 
 .download-link:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 5px;
 }
 
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .download-link:hover::after,
+  .download-link:focus-visible::after {
+    animation: none;
+  }
+
+  .download-arrow {
+    transition: none;
+  }
+}
 /* =====================================================================
    4. HEADER & NAVIGATION
    ===================================================================== */
@@ -713,6 +749,10 @@ h1, h2, h3, h4 {
 /* =====================================================================
    8. ABOUT (red band)
    ===================================================================== */
+/* =========================================
+   ABOUT BAND
+========================================= */
+
 .about-band {
   position: relative;
   padding-block: var(--section-space-small);
@@ -720,55 +760,135 @@ h1, h2, h3, h4 {
   color: var(--white);
   background: var(--red);
 }
+
+
+/* =========================================
+   ABOUT LAYOUT
+========================================= */
+
 .about-inner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 160px;   /* text | round emblem */
+  grid-template-columns: minmax(0, 1fr) 150px;
   align-items: center;
-  gap: clamp(32px, 6vw, 72px);
+  gap: clamp(28px, 5vw, 60px);
   max-width: 940px;
 }
-.about-inner > div:first-child { display: flex; flex-direction: column; align-items: center; }
-.about-inner h2 {
-  margin: 0 0 16px;
-  color: var(--white);
-  font-size: clamp(1.8rem, 3vw, 2.45rem);
-  font-weight: 800;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
-  text-align: center;
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
 }
-.about-inner p {
+
+
+/* =========================================
+   URDU HEADING
+========================================= */
+
+.about-content h2.urdu-heading {
+  margin: 0 0 12px;
+  text-align: right;
+  direction: rtl;
+}
+
+
+/* =========================================
+   URDU DESCRIPTION
+========================================= */
+
+.about-content .urdu-info {
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+
+  color: var(--white);
+  font-size: clamp(1rem, 1.5vw, 1.65rem);
+  /* font-weight: 800; */
+  line-height: 1.6;
+  letter-spacing: 0;
+
+  text-align: right;
+  direction: rtl;
+}
+
+
+/* =========================================
+   ENGLISH HEADING
+========================================= */
+
+.about-content h2.about-title {
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+
+/* =========================================
+   ENGLISH DESCRIPTION
+========================================= */
+
+.about-content > p:not(.about-download) {
+  width: 100%;
   max-width: 650px;
-  margin: 0 auto 20px;
+  margin: 0 0 18px;
+  padding: 0;
+
   font-size: 0.88rem;
   line-height: 1.85;
-  text-align: center;
+  text-align: left;
+  direction: ltr;
 }
-.about-download {
-  margin-bottom: 16px;
-  font-size: var(--text-tiny) !important;
+
+
+/* =========================================
+   DOWNLOAD TEXT
+========================================= */
+
+.about-content .about-download {
+  margin: 0 0 16px;
+  font-size: var(--text-tiny);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+
+/* =========================================
+   EMBLEM
+========================================= */
+
 .about-emblem {
   position: relative;
   display: grid;
   place-items: center;
+
   width: 150px;
   aspect-ratio: 1;
+
   overflow: hidden;
   border: 5px solid rgba(255, 255, 255, 0.8);
   border-radius: 50%;
   background: var(--white);
 }
-.about-emblem img { width: 100%; height: 100%; object-fit: contain; }
-.emblem-fallback { position: absolute; color: var(--red); font-size: 24px; font-weight: 800; }
 
+.about-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 
+.emblem-fallback {
+  position: absolute;
+  color: var(--red);
+  font-size: 24px;
+  font-weight: 800;
+}
+.about-content > .button {
+  align-self: flex-start;
+  width: fit-content;
+}
 /* =====================================================================
    9. FRONTS (round logos on photo background)
    ===================================================================== */
@@ -1004,7 +1124,7 @@ h1, h2, h3, h4 {
   margin: 16px 0 6px;
   color: var(--white);
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 500 !important;
   line-height: 1.5;
   text-align: center;
 }
@@ -1351,19 +1471,274 @@ h1, h2, h3, h4 {
 /* =====================================================================
    15. FOOTER & BACK-TO-TOP BUTTON
    ===================================================================== */
-.site-footer { color: var(--white); background: var(--black-footer); border-top: 3px solid var(--red); }
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+  background: var(--black);
+  color: var(--white);
+  padding-top: 55px;
+}
 
 .footer-inner {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding-block: 34px 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding-bottom: 45px;
+  max-width: 1100px;
 }
-.footer-inner h2 { margin: 0 0 8px; color: var(--white); font-size: 0.95rem; font-weight: 800; }
-.footer-inner div > a { display: block; color: #e36a70; font-size: 0.75rem; line-height: 1.8; transition: color var(--transition); }
-.footer-inner div > a:hover { color: var(--white); }
-.footer-inner > p { margin: 0; color: #aaa59e; font-size: var(--text-tiny); line-height: 1.6; }
+
+
+/* CONTACT & NAVIGATION */
+
+.footer-contact,
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.footer-contact {
+  align-items: flex-start;
+}
+
+.footer-nav {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.footer-contact h3,
+.footer-nav h3 {
+  margin: 0 0 7px;
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.footer-contact > a,
+.footer-nav a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.footer-contact > a:hover,
+.footer-nav a:hover {
+  color: var(--red-soft);
+}
+
+
+/* SOCIAL ICONS */
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 9px;
+}
+
+.footer-socials a {
+  color: var(--white);
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.footer-socials a:hover {
+  color: var(--red-soft);
+  transform: translateY(-3px);
+}
+
+
+/* CENTRE BRANDING */
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.footer-brand img {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--white);
+  padding: 5px;
+  margin-bottom: 12px;
+}
+
+.footer-brand div {
+  margin: 0;
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.footer-brand p {
+  margin: 3px 0 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.65rem;
+}
+
+
+/* COPYRIGHT */
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.68rem;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .footer-contact {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .footer-nav {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .site-footer {
+    padding-top: 35px;
+  }
+
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 30px 12px;
+    padding-inline: 20px;
+    padding-bottom: 32px;
+  }
+
+  /* Centre logo */
+
+  .footer-brand img {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+  }
+
+  .footer-brand h2 {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .footer-brand p {
+    font-size: 0.62rem;
+  }
+
+  /* Contact */
+
+  .footer-contact {
+    align-items: flex-start;
+  }
+
+  .footer-contact h3,
+  .footer-nav h3 {
+    font-size: 0.76rem;
+  }
+
+  .footer-contact > a,
+  .footer-nav a {
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+
+  /* Social icons */
+
+  .footer-socials {
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+
+  .footer-socials a {
+    font-size: 0.95rem;
+  }
+
+  /* Navigation */
+
+  .footer-nav {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  /* Copyright */
+
+  .footer-bottom {
+    padding: 14px 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.6rem;
+    line-height: 1.6;
+  }
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 350px) {
+
+  .footer-inner {
+    padding-inline: 12px;
+    column-gap: 8px;
+  }
+
+  .footer-socials {
+    gap: 10px;
+  }
+
+  .footer-brand h2 {
+    font-size: 0.65rem;
+  }
+
+}
 
 .back-to-top {
   position: fixed;
