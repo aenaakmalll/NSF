@@ -910,7 +910,17 @@ document.querySelectorAll('.blogs-carousel').forEach(carousel => {
 </div>
 </div>
        
-<form class="contact-form" id="contact-form">
+<form 
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  class="contact-form"
+  id="contact-form"
+>
+  <input
+    type="hidden"
+    name="access_key"
+    value="01008579-a1e2-412b-aa69-a3db9898b8f4"
+  >
   <h2>Drop us a line</h2>
 
   <label for="name">Your name <span>*</span></label>
