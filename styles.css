@@ -49,7 +49,7 @@
    ===================================================================== */
 @font-face {
   font-family: "Jameel Noori";
-  src: url("assets/fonts/Jameel-Noori-Regular.ttf") format("truetype");
+  src: url("assets/fonts/Jameel-Noori-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -57,7 +57,7 @@
 /* Optional decorative Urdu heading font (see --font-urdu-heading) */
 @font-face {
   font-family: "Jameel Noori Kasheeda";
-  src: url("assets/fonts/Jameel-Noori-Kasheeda.ttf") format("truetype");
+  src: url("assets/fonts/Jameel-Noori-Kasheeda.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
