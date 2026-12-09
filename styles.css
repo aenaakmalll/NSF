@@ -1731,7 +1731,7 @@ h2.urdu-heading,
   transition: color var(--transition);
 }
 .footer-contact > a:hover,
-.footer-nav a:hover { color: var(--red-soft); }
+.footer-nav a:hover { color: #fff; }
 
 /* Social icons */
 .footer-socials {
