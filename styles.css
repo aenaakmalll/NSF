@@ -88,7 +88,7 @@
 
   /* ---- Fonts ---- */
   --font-main:         Arial, Helvetica, sans-serif;
-  --font-urdu:         "Jameel Noori", serif;
+  --font-urdu:         "Jameel Noori", "Noto Naskh Arabic", serif;
   /* To use the decorative font for Urdu headings, put "Jameel Noori Kasheeda" first */
   --font-urdu-heading: "Jameel Noori", serif;
 
