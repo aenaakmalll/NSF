@@ -97,7 +97,7 @@
      Components pick one of these four sizes, never a custom number. */
    --text-xs:   0.68rem;   /* labels, buttons, meta, captions        */
   --text-sm:   0.9rem;   /* small copy, cards, lists, footer links */
-  --text-md:   0.86rem;   /* section descriptions, intro paragraphs */
+  --text-md:   0.9rem;   /* section descriptions, intro paragraphs */
   --text-base: 0.96rem;   /* normal body text                       */
 
   /* ---- TYPE SCALE: body text (Urdu) ---- */
@@ -435,7 +435,25 @@ h2.urdu-heading,
   to   { transform: scaleX(1); }
 }
 
+/* =====================================================================
+   SOFT BUTTON CORNERS (add-on)
+   Change --button-radius to adjust every button at once.
+   ===================================================================== */
+/* :root {
+  --button-radius: 3px;        0 = sharp, 6px = soft, 999px = pill
+}
 
+.button,
+.button-small,
+.main-nav .nav-contact,
+.tab-button,
+.book-language-btn,
+.book-carousel-controls button,
+.blog-arrow,
+.book-scroll-btn,
+.back-to-top {
+  border-radius: var(--button-radius);
+} */
 /* =====================================================================
    4. HEADER AND NAVIGATION
    ===================================================================== */
@@ -680,12 +698,52 @@ h2.urdu-heading,
 
 /* Phone */
 @media (max-width: 560px) {
-  .hero-copy  { width: calc(100% - 36px); }
-  .hero h1    { line-height: 1.18; }
-  .hero h2    { margin: 9px 0 14px; }
-  .hero-intro { grid-template-columns: 1fr; gap: 8px; max-width: 390px; line-height: 1.55; }
-  .hero-intro .urdu { line-height: 1.65; }
-  .hero-intro .urdu {margin-bottom: 15px;}
+
+  /* Hero content container */
+  .hero-copy {
+    width: calc(100% - 40px);
+    margin: 0 auto;
+    padding-top: 85px;
+    padding-bottom: 35px;
+  }
+
+  /* Main heading */
+  .hero h1 {
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  /* Secondary heading */
+  .hero h2 {
+    line-height: 1.4;
+    margin: 0 0 28px;
+  }
+
+  /* Introductory text */
+  .hero-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 390px;
+    line-height: 1.7;
+    margin-top: 0;
+  }
+
+  /* English introduction */
+  .hero-intro p:not(.urdu) {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* Urdu introduction */
+  .hero-intro .urdu {
+    margin: 0;
+    line-height: 1.9;
+    direction: rtl;
+    text-align: right;
+    margin-bottom: 28px;
+  }
+
 }
 
 
@@ -1093,6 +1151,7 @@ h2.urdu-heading,
   margin: 0 0 38px;
   text-align: right;
   direction: rtl;
+  font-size: var(--text-urdu-lead);
 }
 
 /* English: left aligned */
