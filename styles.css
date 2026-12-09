@@ -534,26 +534,31 @@ h2.urdu-heading,
     padding-inline: 14px;
   }
 
-  /* Both logos */
+  /* Both logos: sit together on the LEFT */
+  .header-inner {
+    justify-content: flex-start;   /* was space-between */
+    gap: 12px;                     /* space between the two logos */
+  }
   .header-inner > .brand {
     display: flex;
     align-items: center;
     flex: 0 0 auto;
     width: auto;
+    margin: 0;                     /* removes the centering */
+    justify-self: auto;
   }
-  .header-inner > .brand:first-child { margin-left: auto; }
-  .header-inner > .right-brand       { margin-right: auto; }
+  .header-inner > .brand:first-child { order: 1; }
+  .header-inner > .right-brand       { order: 2; }
 
-  /* MENU button */
+  /* MENU button: pushed to the far RIGHT */
   .menu-toggle {
     display: block;
     order: 3;
-    margin-left: auto;
+    margin-left: auto;             /* takes all the leftover space */
     padding: 8px 0 8px 12px;
     font-size: var(--text-sm);
     font-weight: 800;
   }
-
   /* Dropdown (hidden until the hamburger is tapped; JS adds .is-open or .open) */
   .main-nav {
     display: none;
@@ -639,7 +644,7 @@ h2.urdu-heading,
   max-width: 760px;
   margin: 0 auto;
   color: #4e4b47;
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   line-height: 1.8;
   text-align: left;
 }
