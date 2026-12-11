@@ -625,6 +625,7 @@ function initSyllabusTabs() {
       urdu: "مارکسزم",
       description:
         "An introduction to historical materialism, class relations, political economy and the study of society."
+          
     },
 
     leninism: {

@@ -657,11 +657,553 @@ document.querySelectorAll('.books-carousel').forEach(carousel => {
         <h2 class="urdu urdu-heading" lang="ur" dir="rtl">نظریاتی نصاب  </h2>
 
         <p>Explore the texts and study material used in our political education programme.</p>
-        <div class="syllabus-tabs" role="tablist" aria-label="Syllabus categories">
+        <!-- <div class="syllabus-tabs" role="tablist" aria-label="Syllabus categories">
           <button class="tab-button active" type="button" role="tab" aria-selected="true" data-category="marxism">Marxism</button>
           <button class="tab-button" type="button" role="tab" aria-selected="false" data-category="leninism">Leninism</button>
           <button class="tab-button" type="button" role="tab" aria-selected="false" data-category="maoism">Maoism</button>
-        </div>
+        </div> -->
+
+
+<section class="nsf-syllabus" aria-label="Ideological Syllabus">
+
+<style>
+/* =====================================
+   NSF IDEOLOGICAL SYLLABUS
+   Matches existing NSF homepage styling
+===================================== */
+
+.nsf-syllabus {
+  --nsf-red: #d21407;
+  --nsf-panel: rgba(75, 0, 0, .17);
+  --nsf-panel-hover: rgba(75, 0, 0, .25);
+  --nsf-white: #fff;
+  --nsf-border: rgba(255,255,255,.17);
+
+  width: 100%;
+  padding: 18px 20px 18px;
+  background: transparent;
+  color: var(--nsf-white);
+  font-family: inherit;
+}
+
+.nsf-syllabus *,
+.nsf-syllabus *::before,
+.nsf-syllabus *::after {
+  box-sizing: border-box;
+}
+
+/* Section layout */
+
+.nsf-syllabus .syllabus-inner {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.nsf-syllabus .syllabus-header {
+  text-align: center;
+  margin: 0 auto 28px;
+}
+
+.nsf-syllabus .syllabus-title {
+  margin: 0;
+  color: white;
+  font-size: clamp(23px, 3vw, 29px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.nsf-syllabus .syllabus-urdu {
+  display: block;
+  margin-top: 3px;
+  direction: rtl;
+  color: white;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.nsf-syllabus .syllabus-intro {
+  max-width: 580px;
+  margin: 13px auto 0;
+  color: rgba(255,255,255,.9);
+  font-size: 13px;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* Archive */
+
+.nsf-syllabus .syllabus-archive {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Individual folder */
+
+.nsf-syllabus .syllabus-folder {
+  margin: 0 0 12px;
+  background: var(--nsf-panel);
+  border: 1px solid rgba(90,0,0,.23);
+  transition: background .2s ease;
+}
+
+.nsf-syllabus .syllabus-folder:hover {
+  background: var(--nsf-panel-hover);
+}
+
+.nsf-syllabus .syllabus-folder:last-child {
+  margin-bottom: 0;
+}
+
+/* Clickable folder heading */
+
+.nsf-syllabus .folder-toggle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 112px;
+  padding: 20px 48px;
+  cursor: pointer;
+  list-style: none;
+  text-align: center;
+}
+
+.nsf-syllabus .folder-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.nsf-syllabus .folder-toggle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+/* Folder number */
+
+.nsf-syllabus .folder-number {
+  margin-bottom: 7px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  background-color: #000000;
+    padding: 4px 8px;
+
+}
+
+/* Folder title */
+
+.nsf-syllabus .folder-title {
+  margin: 0;
+  color: white;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Folder description */
+
+.nsf-syllabus .folder-description {
+  max-width: 470px;
+  margin: 8px auto 0;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Reading count */
+
+.nsf-syllabus .folder-count {
+  margin-top: 10px;
+  color: rgba(255,255,255,.72);
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+/* Expand icon */
+
+.nsf-syllabus .folder-indicator {
+  position: absolute;
+  top: 50%;
+  right: 19px;
+  width: 23px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 50%;
+  color: white;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform .25s ease,
+              background .25s ease;
+}
+
+.nsf-syllabus .syllabus-folder[open] .folder-indicator {
+  transform: translateY(-50%) rotate(45deg);
+  background: rgba(255,255,255,.14);
+}
+
+.nsf-syllabus .syllabus-folder[open] .folder-toggle {
+  border-bottom: 1px solid var(--nsf-border);
+}
+
+/* Reading list */
+
+.nsf-syllabus .folder-content {
+  padding: 9px 30px 20px;
+}
+
+.nsf-syllabus .reading-list {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  counter-reset: reading;
+}
+
+.nsf-syllabus .reading-list li {
+  counter-increment: reading;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.nsf-syllabus .reading-list li:last-child {
+  border-bottom: 0;
+}
+
+.nsf-syllabus .reading-list a {
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 3px;
+  color: white;
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.nsf-syllabus .reading-list a::before {
+  content: counter(reading, decimal-leading-zero);
+  color: rgba(255,255,255,.6);
+  font-size: 10px;
+}
+
+.nsf-syllabus .reading-list a::after {
+  content: "Download";
+  text-align: right;
+  color: rgba(255,255,255,.7);
+  font-size: 14px;
+  transition: transform .2s ease;
+}
+
+.nsf-syllabus .reading-list a:hover {
+  color: #ffe0d5;
+}
+
+.nsf-syllabus .reading-list a:hover::after {
+  transform: translate(2px,-2px);
+  color: white;
+}
+
+/* Footer */
+
+.nsf-syllabus .syllabus-footer {
+  max-width: 720px;
+  margin: 17px auto 0;
+  color: rgba(255,255,255,.75);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+  .nsf-syllabus {
+    padding: 35px 17px 40px;
+  }
+
+  .nsf-syllabus .syllabus-header {
+    margin-bottom: 23px;
+  }
+
+  .nsf-syllabus .syllabus-title {
+    font-size: 24px;
+  }
+
+  .nsf-syllabus .syllabus-urdu {
+    font-size: 17px;
+  }
+
+  .nsf-syllabus .syllabus-intro {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .nsf-syllabus .folder-toggle {
+    min-height: 105px;
+    padding: 18px 40px;
+  }
+
+  .nsf-syllabus .folder-title {
+    font-size: 17px;
+  }
+
+  .nsf-syllabus .folder-description {
+    font-size: 11px;
+  }
+
+  .nsf-syllabus .folder-indicator {
+    right: 12px;
+    width: 21px;
+    height: 21px;
+  }
+
+  .nsf-syllabus .folder-content {
+    padding: 7px 16px 17px;
+  }
+
+  .nsf-syllabus .reading-list a {
+    font-size: 12px;
+    padding: 12px 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsf-syllabus * {
+    transition: none !important;
+  }
+}
+</style>
+
+
+<div class="syllabus-inner">
+
+  <!-- SECTION HEADING -->
+
+
+
+
+  <!-- READING COLLECTIONS -->
+
+  <div class="syllabus-archive">
+
+
+    <!-- FOLDER 01: MARXISM -->
+
+    <details class="syllabus-folder">
+
+      <summary class="folder-toggle">
+
+        <span class="folder-number">FOLDER 01</span>
+
+        <h3 class="folder-title">Marxism</h3>
+
+        <p class="folder-description">
+          Foundational texts on historical materialism,
+          political economy and class struggle.
+        </p>
+
+        <span class="folder-count">08 Readings</span>
+
+        <span class="folder-indicator" aria-hidden="true">+</span>
+
+      </summary>
+
+      <div class="folder-content">
+
+        <ol class="reading-list">
+
+          <li><a href="https://docs.google.com/document/d/1XRHvyjNDJLijHfyWF072DlqCHaLfKAt0/edit?usp=drive_link&ouid=105518817676365231672&rtpof=true&sd=true" target="_blank" rel="noopener">Insaniyat ki Ibtidaa se Ghulam Darana Tarz-e-Paidawar</a></li>
+          <li><a href="https://docs.google.com/document/d/197y9BQcvFaiYYKGKupggy6L0dNvwB8oo/edit?usp=sharing&ouid=105518817676365231672&rtpof=true&sd=true" target="_blank" rel="noopener">Ghulam-Darana Tarz-e-Paidawar</a></li>
+          <li><a href="https://docs.google.com/document/d/1wQgyM1vbu2xviiyjr8lrnwB_HVbz7I6L/edit?usp=drive_link&ouid=105518817676365231672&rtpof=true&sd=true" target="_blank" rel="noopener">Shamaniyat se Tauheed tak</a></li>
+          <li><a href="https://docs.google.com/document/d/1cwq_3p7GDrZja4OPpNtx3Co7e7G2XWg3/edit?usp=drive_link&ouid=105518817676365231672&rtpof=true&sd=true" target="_blank" rel="noopener">Kainati Rooh Angari ki Haisiyat se Tauheed-e-Khudai</a></li>
+          <li><a href="https://docs.google.com/document/d/1C7eVXZ4rtbvw49TdOdHrAojhgGUNqMb5/edit?usp=drive_link&ouid=105518817676365231672&rtpof=true&sd=true" target="_blank" rel="noopener">Tauheed ka Janam</a></li>
+          <li><a href="https://docs.google.com/document/d/1Hvxp-H2ffCvviSmq-x9q3tY5JeX8_0Io/edit?usp=drive_link&ouid=105518817676365231672&rtpof=true&sd=true" target="_blank" rel="noopener">Mazhab ka Janam Ba-taur Zehni Ilaj</a></li>
+          <li><a href="https://docs.google.com/document/d/1btQx1cDVROjEdAyF9H7uTj_zCbYplv_s/edit?usp=drive_link&ouid=105518817676365231672&rtpof=true&sd=true" target="_blank" rel="noopener">Fitrat se Juda Insaniyat</a></li>
+          <li><a href="https://docs.google.com/document/d/1g2vKLpj-9RIaS8ifYyM5MYZd8Hk4KUow/edit?usp=drive_link&ouid=105518817676365231672&rtpof=true&sd=true" target="_blank" rel="noopener">Dimagh ki Jadliyat</a></li>
+
+        </ol>
+
+      </div>
+
+    </details>
+
+
+    <!-- FOLDER 02: LENINISM -->
+
+    <!-- <details class="syllabus-folder">
+
+      <summary class="folder-toggle">
+
+        <span class="folder-number">FOLDER 02</span>
+
+        <h3 class="folder-title">Leninism</h3>
+
+        <p class="folder-description">
+          Studies on imperialism, revolutionary organisation
+          and the theory of proletarian revolution.
+        </p>
+
+        <span class="folder-count">08 Readings</span>
+
+        <span class="folder-indicator" aria-hidden="true">+</span>
+
+      </summary>
+
+      <div class="folder-content">
+
+        <ol class="reading-list">
+
+          <li><a href="#" target="_blank" rel="noopener">Reading Title One</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Two</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Three</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Four</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Five</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Six</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Seven</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Eight</a></li>
+
+        </ol>
+
+      </div>
+
+    </details> -->
+
+
+    <!-- FOLDER 03: MAOISM -->
+
+    <!-- <details class="syllabus-folder">
+
+      <summary class="folder-toggle">
+
+        <span class="folder-number">FOLDER 03</span>
+
+        <h3 class="folder-title">Maoism</h3>
+
+        <p class="folder-description">
+          Readings on people's war, mass line,
+          continuing revolution and socialist construction.
+        </p>
+
+        <span class="folder-count">08 Readings</span>
+
+        <span class="folder-indicator" aria-hidden="true">+</span>
+
+      </summary>
+
+      <div class="folder-content">
+
+        <ol class="reading-list">
+
+          <li><a href="#" target="_blank" rel="noopener">Reading Title One</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Two</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Three</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Four</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Five</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Six</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Seven</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Reading Title Eight</a></li>
+
+        </ol>
+
+      </div>
+
+    </details> -->
+
+
+    <!-- ADD NEW FOLDERS HERE BY COPYING A DETAILS BLOCK -->
+
+
+  </div>
+
+
+  <!-- <div class="syllabus-footer">
+    National Students Federation Pakistan
+  </div> -->
+
+</div>
+
+
+<script>
+(() => {
+
+  const section = document.currentScript.closest('.nsf-syllabus');
+  if (!section) return;
+
+  const archive = section.querySelector('.syllabus-archive');
+
+  function updateCounts() {
+
+    const folders = archive.querySelectorAll(
+      ':scope > .syllabus-folder'
+    );
+
+    folders.forEach((folder, index) => {
+
+      const number = String(index + 1).padStart(2, '0');
+      const numberElement = folder.querySelector('.folder-number');
+      const countElement = folder.querySelector('.folder-count');
+
+      const count = folder.querySelectorAll(
+        '.reading-list > li'
+      ).length;
+
+      if (numberElement) {
+        numberElement.textContent = `FOLDER ${number}`;
+      }
+
+      if (countElement) {
+        countElement.textContent =
+          `${String(count).padStart(2, '0')} Readings`;
+      }
+
+    });
+
+  }
+
+  // Keep all folders collapsed initially.
+  // Opening one closes any previously opened folder.
+
+  archive.querySelectorAll('.syllabus-folder').forEach(folder => {
+
+    folder.open = false;
+
+    folder.addEventListener('toggle', () => {
+
+      if (!folder.open) return;
+
+      archive.querySelectorAll('.syllabus-folder').forEach(other => {
+
+        if (other !== folder && other.open) {
+          other.open = false;
+        }
+
+      });
+
+    });
+
+  });
+
+  updateCounts();
+
+})();
+</script>
+
+</section>
+
+
       </div>
     </section>
 
