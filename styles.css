@@ -1154,12 +1154,22 @@ h2.urdu-heading,
   font-size: var(--text-urdu-lead);
 }
 
+.magazine-copy .urdu-heading {
+  margin: 0 0 12px;
+  text-align: right;
+  direction: rtl;
+  font-size: var(--heading-urdu);
+
+}
+
 /* English: left aligned */
 .magazine-copy h2:not(.urdu-heading) {
   margin: 0 0 12px;
   line-height: 1.25;
   text-align: left;
   direction: ltr;
+  font-size: var(--heading-english);
+
 }
 .magazine-copy p:not(.urdu) {
   margin: 0 0 22px;
@@ -1576,8 +1586,10 @@ h2.urdu-heading,
   max-width: 440px;
   margin: 0 0 16px;
   color: var(--white);
-  line-height: 1.16;
+  line-height: 1.36;
   text-align: center;
+  word-spacing: 1px;
+
 }
 .contact-copy > p:not(.eyebrow) {
   max-width: 420px;
