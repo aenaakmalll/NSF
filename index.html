@@ -906,6 +906,11 @@ document.querySelectorAll('.books-carousel').forEach(carousel => {
   transition: transform .2s ease;
 }
 
+@media (max-width: 1024px) {
+  .nsf-syllabus .reading-list a::after {
+    display: none !important;
+  }
+}
 .nsf-syllabus .reading-list a:hover {
   color: #ffe0d5;
 }
